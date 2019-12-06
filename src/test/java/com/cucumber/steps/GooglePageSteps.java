@@ -9,20 +9,21 @@ import org.testng.Assert;
 
 public class GooglePageSteps extends DriverFactory {
 
-    GooglePage gp = new GooglePage(DriverFactory.getDriver());
+    GooglePage googlePage = new GooglePage(DriverFactory.getDriver());
 
     @When("I enter the title in google search")
     public void i_enter_the_title_in_google_search() throws Throwable {
 
-        gp.switchToNewTab();
-        gp.inputSearchText();
+        googlePage.switchToNewTab();
+        googlePage.inputSearchText();
         Thread.sleep(10000);
     }
 
     @Then("I should see related articles from other resources")
     public void i_should_see_related_articles_from_other_resources() {
-        Assert.assertTrue(gp.searchResults().size()>0, "News Article is NOT a Valid article");
 
+        int topSearchResults = googlePage.searchResults();
+        Assert.assertTrue(topSearchResults >0,"This is Not a Listed in Top Stories in Other " +
+                "Outlet Sources ");
     }
 }
-

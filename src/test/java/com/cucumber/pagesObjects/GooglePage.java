@@ -16,10 +16,10 @@ public class GooglePage extends BasePage {
     @FindBy(css = ".gLFyf.gsfi")
     private WebElement searchBar;
 
-    @FindBy(css = "div.Z25Gce")
+    @FindBy(css = ".Z25Gce")
     private List<WebElement> topResults;
 
-    HomePage hp = new HomePage(DriverFactory.getDriver());
+    HomePage homePage = new HomePage(DriverFactory.getDriver());
 
 
     public String firstNewArticleText;
@@ -33,7 +33,7 @@ public class GooglePage extends BasePage {
         // fetching window handles and navigating to google
         Set<String> handles = driver.getWindowHandles();
         driver.switchTo().window(handles.toArray()[0].toString());
-        firstNewArticleText = hp.getFirstNewsArticleText();
+        firstNewArticleText = homePage.getFirstNewsArticleText();
         driver.switchTo().window(handles.toArray()[1].toString());
         searchBar.sendKeys(firstNewArticleText, Keys.ENTER);
     }
@@ -53,8 +53,10 @@ public class GooglePage extends BasePage {
         driver.switchTo().window(subWindowHandler).get(new PropertyReader().readProperty("OtherSourceGoogle"));
     }
 
-    public List<String> searchResults() {
-        List<String> commonSearchResults = new ArrayList<>();
+    public int searchResults() {
+        int common = 0;
+        Set<String> handles = driver.getWindowHandles();
+        driver.switchTo().window(handles.toArray()[1].toString());
         List<String> nameList = new ArrayList<>();
         for (int i = 0; i <= topResults.size() - 1; i++) {
             nameList.add(topResults.get(i).getText());
@@ -64,9 +66,9 @@ public class GooglePage extends BasePage {
 
         for (int j = 0; j < OtherSourceArticles.size(); j++) {
             if (nameList.contains(OtherSourceArticles.get(j))) {
-                commonSearchResults.add(OtherSourceArticles.get(j));
+                common++;
             }
         }
-        return commonSearchResults;
+        return common;
     }
 }
