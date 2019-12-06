@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+
+<suite name="TestNg Cucumber Suite" verbose="1" parallel="tests" thread-count="2" configfailurepolicy="continue">
+    <test name="News Articles">
+
+        <classes>
+            <!--to run cucumber test as a suite just add the runner class in the class-->
+            <class name="com.cucumber.runner.runCucumberTests"/>
+        </classes>
+    </test>
+
+
+</suite>
