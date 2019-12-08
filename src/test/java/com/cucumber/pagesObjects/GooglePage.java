@@ -61,7 +61,7 @@ public class GooglePage extends BasePage {
         for (int i = 0; i <= topResults.size() - 1; i++) {
             nameList.add(topResults.get(i).getText());
         }
-        List<String> OtherSourceArticles = new ArrayList<>(Arrays.asList("The Guardian", "BBC", "The Telegraph",
+        List<String> OtherSourceArticles = new ArrayList<>(Arrays.asList( "BBC", "The Telegraph",
                 "The Boston Globe", "BusinessLIVE", "ABC", "7NEWS.com", "The Age"));
 
         for (int j = 0; j < OtherSourceArticles.size(); j++) {
